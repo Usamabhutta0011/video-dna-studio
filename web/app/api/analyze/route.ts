@@ -17,19 +17,25 @@ async function gemini(frames: string[], meta: any) {
     const m = f.match(/^data:(.+?);base64,(.*)$/);
     if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
   }
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: { responseMimeType: "application/json" },
-      }),
-    }
-  );
-  if (!res.ok) throw new Error(`Gemini failed (${res.status})`);
+  const models = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash-001"].filter(Boolean) as string[];
+  let res: Response | null = null;
+  let lastErr = "";
+  for (const model of models) {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: "application/json" },
+        }),
+      }
+    );
+    if (res.ok) break;
+    lastErr = `${model} ${res.status} ${(await res.text()).slice(0, 200)}`;
+  }
+  if (!res || !res.ok) throw new Error(`Gemini failed: ${lastErr}`);
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
   return JSON.parse(text);
