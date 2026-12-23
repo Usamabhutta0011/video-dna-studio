@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import NavAuth from "./nav-auth";
 
 export const metadata: Metadata = {
   title: "Video DNA Studio — Turn any reference video into a reusable AI Skill",
@@ -15,10 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="wrap">
           <nav className="nav">
             <a className="logo" href="/">Video <span>DNA</span> Studio</a>
-            <span className="navlinks">
-              <a href="/dashboard">Dashboard</a>
-              <a className="btn" href="/login">Sign in</a>
-            </span>
+            <NavAuth />
           </nav>
         </div>
         {children}
