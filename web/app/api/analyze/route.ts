@@ -17,7 +17,7 @@ async function gemini(frames: string[], meta: any) {
     const m = f.match(/^data:(.+?);base64,(.*)$/);
     if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
   }
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
     {
