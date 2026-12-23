@@ -20,6 +20,53 @@ export default function Dashboard() {
   }
   useEffect(() => { loadProjects(); }, []);
 
+
+  async function extractFrames(file: File): Promise<{ frames: string[]; meta: any }> {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement("video");
+    video.src = url; video.muted = true; video.playsInline = true;
+    await new Promise((res, rej) => { video.onloadedmetadata = res; video.onerror = rej; });
+    const meta = { duration: video.duration, width: video.videoWidth, height: video.videoHeight, name: file.name, sizeBytes: file.size };
+    const frames: string[] = [];
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 384 / (video.videoWidth || 384));
+    canvas.width = Math.round((video.videoWidth || 384) * scale);
+    canvas.height = Math.round((video.videoHeight || 384) * scale);
+    const ctx = canvas.getContext("2d")!;
+    for (let i = 0; i < 6; i++) {
+      video.currentTime = Math.min(video.duration - 0.1, (video.duration * (i + 0.5)) / 6);
+      await new Promise((res) => { video.onseeked = res; });
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      frames.push(canvas.toDataURL("image/jpeg", 0.72));
+    }
+    URL.revokeObjectURL(url);
+    return { frames, meta };
+  }
+
+  function skillMarkdown(title: string, dna: any): string {
+    const sec = (name: string, v: any) =>
+      `## ${name}\n${Array.isArray(v) ? v.map((x) => `- ${x}`).join("\n") : v ?? "Unknown"}\n`;
+    return `# SKILL — ${title}\n\nRecreate the visual style of the reference video. Follow every rule below.\n\n` +
+      sec("Visual Style", dna.visual_style) + sec("Characters", dna.characters) +
+      sec("Environment", dna.environment) + sec("Camera", dna.camera) +
+      sec("Lighting", dna.lighting) + sec("Colours (hex)", dna.colors) +
+      sec("Motion", dna.motion) + sec("Editing", dna.editing) +
+      sec("Subtitles", dna.subtitles) + sec("Story", dna.story) +
+      sec("Skill Rules (must follow)", dna.skill_rules) + sec("Unknowns", dna.unknowns);
+  }
+
+  async function downloadSkill(project: any) {
+    const supabase = supabaseBrowser();
+    const { data } = await supabase.from("dna_results").select("dna").eq("project_id", project.id).order("created_at", { ascending: false }).limit(1).single();
+    if (!data) { setStatus("DNA not ready yet for this project."); return; }
+    const blob = new Blob([skillMarkdown(project.title, data.dna)], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "SKILL.md";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
   async function onFile(file: File | undefined) {
     if (!file) return;
     const mb = (file.size / 1048576).toFixed(1);
@@ -62,8 +109,27 @@ export default function Dashboard() {
     }
     await supabase
       .from("jobs")
-      .insert({ project_id: project.id, kind: "extract", status: "queued" });
-    setStatus(`Uploaded and queued for analysis. Project ID: ${project.id}.`);
+      .insert({ project_id: project.id, kind: "extract", status: "running" });
+    await supabase.from("projects").update({ status: "processing" }).eq("id", project.id);
+    setStatus("Uploaded. Extracting frames and analysing Visual DNA…");
+    loadProjects();
+    try {
+      const { frames, meta } = await extractFrames(file);
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ frames, meta }),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || "Analysis failed");
+      await supabase.from("dna_results").insert({ project_id: project.id, dna: out.dna });
+      await supabase.from("projects").update({ status: "complete" }).eq("id", project.id);
+      await supabase.from("jobs").update({ status: "complete" }).eq("project_id", project.id);
+      setStatus("Done. Your SKILL.md is ready — tap Get MD Skill on the project below.");
+    } catch (e: any) {
+      await supabase.from("projects").update({ status: "failed" }).eq("id", project.id);
+      setStatus(`Analysis failed: ${e.message}. Video is saved; try again.`);
+    }
     loadProjects();
   }
 
@@ -94,6 +160,11 @@ export default function Dashboard() {
               <p className="muted">Status: <strong>{p.status}</strong><br />
               {p.source_size_bytes ? `${(p.source_size_bytes / 1048576).toFixed(1)} MB · ` : ""}
               {new Date(p.created_at).toLocaleString()}</p>
+              {p.status === "complete" ? (
+                <button className="btn" onClick={() => downloadSkill(p)}>Get MD Skill</button>
+              ) : (
+                <span className="muted">{p.status === "failed" ? "Analysis failed — re-upload to retry" : "Processing…"}</span>
+              )}
             </div>
           ))}
         </div>
