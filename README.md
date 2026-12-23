@@ -27,3 +27,5 @@ Free 2 projects/mo · Creator $9/20 · Pro $19/60
 
 Built for faceless YouTube creators. Create original videos — style inspired,
 never copied.
+
+Analysis uses OPENAI_API_KEY (Vercel env, server-only).
