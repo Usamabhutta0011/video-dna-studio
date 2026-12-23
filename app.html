@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video DNA Studio — App Preview</title>
+<style>
+  :root{--bg:#0b1026;--card:#151f42;--text:#eef1ff;--muted:#a8b2d8;--gold:#f5c542;--teal:#2dd4bf;--line:#26336b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .logo{font-weight:800}.logo span{color:var(--gold)}
+  .badge{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:13px}
+  .drop{border:2px dashed var(--line);border-radius:16px;padding:56px 20px;text-align:center;background:var(--card)}
+  .drop h1{font-size:26px;margin-bottom:10px}
+  .drop p{color:var(--muted);max-width:520px;margin:0 auto 20px}
+  .btn{display:inline-block;background:var(--gold);color:#1a1400;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{color:var(--teal);font-size:15px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14px}
+  #status{margin-top:16px;color:var(--gold);min-height:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Video <span>DNA</span> Studio</div>
+    <div class="badge">Beta preview — analysis engine connecting soon</div>
+  </header>
+
+  <div class="drop">
+    <h1>Upload a reference video</h1>
+    <p>MP4, MOV or WebM up to 50 MB. We extract its Visual DNA and generate a SKILL.md package for your AI agent.</p>
+    <input type="file" id="file" accept="video/*" hidden>
+    <button class="btn" onclick="document.getElementById('file').click()">Choose video</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>1 · Upload</h3><p>Direct-to-storage upload, resumable for large files.</p></div>
+    <div class="card"><h3>2 · Analyse</h3><p>Frames, scenes, audio and AI vision with confidence scores.</p></div>
+    <div class="card"><h3>3 · Visual DNA</h3><p>Style, character, camera, editing, subtitle and audio rules.</p></div>
+    <div class="card"><h3>4 · Download Skill</h3><p>SKILL.md package ready for Claude Code and other agents.</p></div>
+  </div>
+</div>
+<script>
+  const input = document.getElementById('file');
+  const status = document.getElementById('status');
+  input.addEventListener('change', () => {
+    const f = input.files[0];
+    if (!f) return;
+    const mb = (f.size / 1048576).toFixed(1);
+    if (f.size > 50 * 1048576) {
+      status.textContent = f.name + ' is ' + mb + ' MB — over the 50 MB limit. Please choose a smaller video.';
+      return;
+    }
+    status.textContent = f.name + ' (' + mb + ' MB) selected. Beta analysis opens soon — join the waitlist on the home page to get access.';
+  });
+</script>
+</body>
+</html>
