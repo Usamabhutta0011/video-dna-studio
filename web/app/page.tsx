@@ -17,18 +17,18 @@ export default function Home() {
           <p className="muted" style={{ marginTop: 0 }}>Extracted Visual DNA</p>
           <div className="chips">
             <span className="chip">Blocky low-poly 3D</span>
-            <span className="chip">Indigo night palette</span>
+            <span className="chip">Champagne gold palette</span>
             <span className="chip">Gold guardian character</span>
             <span className="chip">Slow push-in camera</span>
             <span className="chip">Yellow outlined captions</span>
             <span className="chip">Pastel dawn finale</span>
           </div>
           <div className="swatches">
-            <div className="sw" style={{ background: "#202B8F" }} />
-            <div className="sw" style={{ background: "#3546B8" }} />
-            <div className="sw" style={{ background: "#F5C542" }} />
-            <div className="sw" style={{ background: "#E8DCC3" }} />
-            <div className="sw" style={{ background: "#2DD4BF" }} />
+            <div className="sw" style={{ background: "#14110c" }} />
+            <div className="sw" style={{ background: "#d4af37" }} />
+            <div className="sw" style={{ background: "#ff7a45" }} />
+            <div className="sw" style={{ background: "#faf6ec" }} />
+            <div className="sw" style={{ background: "#7a6a4a" }} />
           </div>
         </div>
       </section>
