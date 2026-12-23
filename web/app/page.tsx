@@ -3,7 +3,7 @@ export default function Home() {
     <main className="wrap">
       <section className="hero">
         <span className="badge">For faceless YouTube creators</span>
-        <h1>Turn any reference video into a reusable AI Skill</h1>
+        <h1>Turn any reference video into a reusable <em>AI Skill</em></h1>
         <p>
           Upload a video whose style you love. Video DNA Studio extracts its
           Visual DNA — characters, camera, lighting, colours, motion, editing
@@ -12,12 +12,31 @@ export default function Home() {
         </p>
         <a className="btn" href="/dashboard">Analyse a video</a>{" "}
         <a className="btn ghost" href="#pricing">See pricing</a>
+        <div className="mock">
+          <div className="bar"><i /><i /><i /></div>
+          <p className="muted" style={{ marginTop: 0 }}>Extracted Visual DNA</p>
+          <div className="chips">
+            <span className="chip">Blocky low-poly 3D</span>
+            <span className="chip">Indigo night palette</span>
+            <span className="chip">Gold guardian character</span>
+            <span className="chip">Slow push-in camera</span>
+            <span className="chip">Yellow outlined captions</span>
+            <span className="chip">Pastel dawn finale</span>
+          </div>
+          <div className="swatches">
+            <div className="sw" style={{ background: "#202B8F" }} />
+            <div className="sw" style={{ background: "#3546B8" }} />
+            <div className="sw" style={{ background: "#F5C542" }} />
+            <div className="sw" style={{ background: "#E8DCC3" }} />
+            <div className="sw" style={{ background: "#2DD4BF" }} />
+          </div>
+        </div>
       </section>
 
       <section className="grid">
-        <div className="card"><h3>1. Upload</h3><p className="muted">Drop a reference video up to 50 MB. It stays private to your account.</p></div>
-        <div className="card"><h3>2. Extract DNA</h3><p className="muted">Frames, scenes, audio and subtitles are measured, then AI reads the visual style.</p></div>
-        <div className="card"><h3>3. Download Skill</h3><p className="muted">Get a SKILL.md package for Claude Code, Antigravity or ChatGPT — standalone, ready to run.</p></div>
+        <div className="card"><div className="num">Step 01</div><h3>Upload</h3><p className="muted">Drop a reference video up to 50 MB. It stays private to your account.</p></div>
+        <div className="card"><div className="num">Step 02</div><h3>Extract DNA</h3><p className="muted">Frames, scenes, audio and subtitles are measured, then AI reads the visual style.</p></div>
+        <div className="card"><div className="num">Step 03</div><h3>Download Skill</h3><p className="muted">Get a SKILL.md package for Claude Code, Antigravity or ChatGPT — standalone, ready to run.</p></div>
       </section>
 
       <section>
@@ -34,7 +53,7 @@ export default function Home() {
         <h2>Pricing</h2>
         <div className="grid">
           <div className="card"><h3>Free</h3><div className="price">$0</div><p className="muted">2 projects / month<br />Full Skill package</p><a className="btn ghost" href="/login">Start free</a></div>
-          <div className="card"><h3>Creator</h3><div className="price">$9<small>/month</small></div><p className="muted">20 projects / month<br />Priority processing</p><a className="btn" href="/login">Start with Creator</a></div>
+          <div className="card featured"><div className="num">Most popular</div><h3>Creator</h3><div className="price">$9<small>/month</small></div><p className="muted">20 projects / month<br />Priority processing</p><a className="btn" href="/login">Start with Creator</a></div>
           <div className="card"><h3>Pro</h3><div className="price">$19<small>/month</small></div><p className="muted">60 projects / month<br />Priority processing</p><a className="btn ghost" href="/login">Start with Pro</a></div>
         </div>
       </section>

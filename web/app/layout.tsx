@@ -15,8 +15,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="wrap">
           <nav className="nav">
             <a className="logo" href="/">Video <span>DNA</span> Studio</a>
-            <span>
-              <a href="/dashboard" style={{ marginRight: 18 }}>Dashboard</a>
+            <span className="navlinks">
+              <a href="/dashboard">Dashboard</a>
               <a className="btn" href="/login">Sign in</a>
             </span>
           </nav>
