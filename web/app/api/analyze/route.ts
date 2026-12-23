@@ -17,7 +17,7 @@ async function gemini(frames: string[], meta: any) {
     const m = f.match(/^data:(.+?);base64,(.*)$/);
     if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
   }
-  const models = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash-001"].filter(Boolean) as string[];
+  const models = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"].filter(Boolean) as string[];
   let res: Response | null = null;
   let lastErr = "";
   for (const model of models) {

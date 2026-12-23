@@ -135,7 +135,7 @@ export default function Dashboard() {
 
   return (
     <main className="wrap" style={{ paddingTop: 32 }}>
-      <h1>Dashboard</h1>
+      <h1>Dashboard <span className="badge">PRO · Unlimited</span></h1>
       {signedIn === false && (
         <div className="card">
           <h3>Sign in to analyse a video</h3>

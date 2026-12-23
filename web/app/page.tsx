@@ -11,7 +11,7 @@ export default function Home() {
           follow to make original videos in that style.
         </p>
         <a className="btn" href="/dashboard">Analyse a video</a>{" "}
-        <a className="btn ghost" href="#pricing">See pricing</a>
+        <a className="btn ghost" href="/dashboard">Open dashboard</a>
         <div className="mock">
           <div className="bar"><i /><i /><i /></div>
           <p className="muted" style={{ marginTop: 0 }}>Extracted Visual DNA</p>
@@ -55,15 +55,7 @@ export default function Home() {
           <div className="card"><h3>Subtitles &amp; audio</h3><p className="muted">Caption style and position, loudness, music and voice notes.</p></div>
         </div>
       </section>
-
-      <section id="pricing">
-        <h2>Pricing</h2>
-        <div className="grid">
-          <div className="card"><h3>Free</h3><div className="price">$0</div><p className="muted">2 projects / month<br />Full Skill package</p><a className="btn ghost" href="/login">Start free</a></div>
-          <div className="card featured"><div className="num">Most popular</div><h3>Creator</h3><div className="price">$9<small>/month</small></div><p className="muted">20 projects / month<br />Priority processing</p><a className="btn" href="/login">Start with Creator</a></div>
-          <div className="card"><h3>Pro</h3><div className="price">$19<small>/month</small></div><p className="muted">60 projects / month<br />Priority processing</p><a className="btn ghost" href="/login">Start with Pro</a></div>
-        </div>
-      </section>
+      <section><h2>Beta access</h2><p className="muted">Unlimited testing access is enabled during beta — no packages, no limits.</p></section>
     </main>
   );
 }
