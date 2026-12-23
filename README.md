@@ -29,3 +29,5 @@ Built for faceless YouTube creators. Create original videos — style inspired,
 never copied.
 
 Analysis uses OPENAI_API_KEY (Vercel env, server-only).
+
+Analysis prefers GEMINI_API_KEY (free tier), OpenAI fallback.
