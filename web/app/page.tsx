@@ -33,6 +33,13 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="marquee"><div className="marquee-track"><span className="chip">Visual DNA</span><span className="chip">Camera Moves</span><span className="chip">Colour Palette</span><span className="chip">Character Rules</span><span className="chip">Subtitle Style</span><span className="chip">Editing Rhythm</span><span className="chip">Lighting Design</span><span className="chip">Story Beats</span><span className="chip">Visual DNA</span><span className="chip">Camera Moves</span><span className="chip">Colour Palette</span><span className="chip">Character Rules</span><span className="chip">Subtitle Style</span><span className="chip">Editing Rhythm</span><span className="chip">Lighting Design</span><span className="chip">Story Beats</span></div></div>
+      <section className="stats">
+        <div className="stat"><b>13</b><span className="muted">analysis engines</span></div>
+        <div className="stat"><b>50 MB</b><span className="muted">max video size</span></div>
+        <div className="stat"><b>12</b><span className="muted">files per Skill package</span></div>
+        <div className="stat"><b>$0</b><span className="muted">to start</span></div>
+      </section>
       <section className="grid">
         <div className="card"><div className="num">Step 01</div><h3>Upload</h3><p className="muted">Drop a reference video up to 50 MB. It stays private to your account.</p></div>
         <div className="card"><div className="num">Step 02</div><h3>Extract DNA</h3><p className="muted">Frames, scenes, audio and subtitles are measured, then AI reads the visual style.</p></div>
