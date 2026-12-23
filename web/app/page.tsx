@@ -1,14 +1,43 @@
 export default function Home() {
   return (
-    <main style={{ maxWidth: 900, margin: "0 auto", padding: "64px 20px", textAlign: "center" }}>
-      <h1>Turn any reference video into a reusable AI Skill</h1>
-      <p>
-        Upload a video whose style you love. Video DNA Studio extracts its
-        Visual DNA and generates a SKILL.md package for your AI agent.
-      </p>
-      <p>
-        <a href="/dashboard">Open dashboard</a>
-      </p>
+    <main className="wrap">
+      <section className="hero">
+        <span className="badge">For faceless YouTube creators</span>
+        <h1>Turn any reference video into a reusable AI Skill</h1>
+        <p>
+          Upload a video whose style you love. Video DNA Studio extracts its
+          Visual DNA — characters, camera, lighting, colours, motion, editing
+          and subtitles — and generates a SKILL.md package your AI agent can
+          follow to make original videos in that style.
+        </p>
+        <a className="btn" href="/dashboard">Analyse a video</a>{" "}
+        <a className="btn ghost" href="#pricing">See pricing</a>
+      </section>
+
+      <section className="grid">
+        <div className="card"><h3>1. Upload</h3><p className="muted">Drop a reference video up to 50 MB. It stays private to your account.</p></div>
+        <div className="card"><h3>2. Extract DNA</h3><p className="muted">Frames, scenes, audio and subtitles are measured, then AI reads the visual style.</p></div>
+        <div className="card"><h3>3. Download Skill</h3><p className="muted">Get a SKILL.md package for Claude Code, Antigravity or ChatGPT — standalone, ready to run.</p></div>
+      </section>
+
+      <section>
+        <h2>What gets extracted</h2>
+        <div className="grid">
+          <div className="card"><h3>Visual style</h3><p className="muted">Rendering type, line work, shading, texture and exact colour palette with hex codes.</p></div>
+          <div className="card"><h3>Characters &amp; world</h3><p className="muted">Character design rules, environments, props and recurring motifs.</p></div>
+          <div className="card"><h3>Camera &amp; editing</h3><p className="muted">Shot types, movement, pacing, cuts, transitions and title moments.</p></div>
+          <div className="card"><h3>Subtitles &amp; audio</h3><p className="muted">Caption style and position, loudness, music and voice notes.</p></div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Pricing</h2>
+        <div className="grid">
+          <div className="card"><h3>Free</h3><div className="price">$0</div><p className="muted">2 projects / month<br />Full Skill package</p><a className="btn ghost" href="/login">Start free</a></div>
+          <div className="card"><h3>Creator</h3><div className="price">$9<small>/month</small></div><p className="muted">20 projects / month<br />Priority processing</p><a className="btn" href="/login">Start with Creator</a></div>
+          <div className="card"><h3>Pro</h3><div className="price">$19<small>/month</small></div><p className="muted">60 projects / month<br />Priority processing</p><a className="btn ghost" href="/login">Start with Pro</a></div>
+        </div>
+      </section>
     </main>
   );
 }
