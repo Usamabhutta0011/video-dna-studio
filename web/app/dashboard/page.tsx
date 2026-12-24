@@ -29,7 +29,7 @@ export default function Dashboard() {
     const meta = { duration: video.duration, width: video.videoWidth, height: video.videoHeight, name: file.name, sizeBytes: file.size };
     const frames: string[] = [];
     const canvas = document.createElement("canvas");
-    const scale = Math.min(1, 384 / (video.videoWidth || 384));
+    const scale = Math.min(1, 320 / (video.videoWidth || 320));
     canvas.width = Math.round((video.videoWidth || 384) * scale);
     canvas.height = Math.round((video.videoHeight || 384) * scale);
     const ctx = canvas.getContext("2d")!;
@@ -37,7 +37,7 @@ export default function Dashboard() {
       video.currentTime = Math.min(video.duration - 0.1, (video.duration * (i + 0.5)) / 6);
       await new Promise((res) => { video.onseeked = res; });
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      frames.push(canvas.toDataURL("image/jpeg", 0.72));
+      frames.push(canvas.toDataURL("image/jpeg", 0.6));
     }
     URL.revokeObjectURL(url);
     return { frames, meta };
@@ -120,7 +120,7 @@ export default function Dashboard() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ frames, meta }),
       });
-      const out = await res.json();
+      const out = await res.json().catch(() => ({ error: `Server error (${res.status}) — please retry` }));
       if (!res.ok) throw new Error(out.error || "Analysis failed");
       await supabase.from("dna_results").insert({ project_id: project.id, dna: out.dna });
       await supabase.from("projects").update({ status: "complete" }).eq("id", project.id);
