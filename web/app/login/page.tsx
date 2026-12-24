@@ -48,7 +48,7 @@ export default function Login() {
     <main className="wrap" style={{ maxWidth: 480, paddingTop: 56 }}>
       <div className="card">
         <h1 style={{ marginTop: 0 }}>{mode === "in" ? "Sign in" : "Create account"}</h1>
-        <p className="muted">Free plan includes 2 projects a month.</p>
+        <p className="muted">Unlimited testing access is enabled during beta — no packages, no limits.</p>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com" style={{ margin: "10px 0" }} />
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}

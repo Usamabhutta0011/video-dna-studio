@@ -135,14 +135,15 @@ export default function Dashboard() {
 
   return (
     <main className="wrap" style={{ paddingTop: 32 }}>
-      <h1>Dashboard <span className="badge">PRO · Unlimited</span></h1>
+      <h1>Dashboard {signedIn && <span className="badge">PRO · Unlimited</span>}</h1>
       {signedIn === false && (
         <div className="card">
           <h3>Sign in to analyse a video</h3>
-          <p className="muted">Free plan includes 2 projects a month.</p>
+          <p className="muted">Unlimited testing access is enabled during beta — no packages, no limits.</p>
           <a className="btn" href="/login">Sign in with email</a>
         </div>
       )}
+      {signedIn && (<>
       <div className="card" style={{ marginTop: 16 }}>
         <h3>New analysis</h3>
         <p className="muted">Upload a reference video up to 50 MB. MP4, MOV or WebM.</p>
@@ -169,6 +170,7 @@ export default function Dashboard() {
           ))}
         </div>
       )}
+      </>)}
     </main>
   );
 }
