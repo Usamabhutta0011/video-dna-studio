@@ -17,7 +17,7 @@ async function gemini(frames: string[], meta: any) {
     const m = f.match(/^data:(.+?);base64,(.*)$/);
     if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
   }
-  const models = [process.env.GEMINI_MODEL || "gemini-3.8-flash"];
+  const models = [process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.8-flash"];
   let res: Response | null = null;
   let lastErr = "";
   for (const model of models) {
@@ -25,7 +25,7 @@ async function gemini(frames: string[], meta: any) {
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
       {
         method: "POST",
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(25000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ parts }],
