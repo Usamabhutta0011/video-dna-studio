@@ -79,3 +79,16 @@ footer{border-top:1px solid rgba(255,255,255,.08);margin-top:80px;padding:30px 0
 .card{position:relative;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(250,246,236,.07) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
 .card:hover::after{transform:translateX(120%)}
+
+.showcase{margin:56px 0}
+.carousel{position:relative;max-width:460px;margin:24px auto;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,55,.35);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.carousel-img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;animation:fadeUp .6s ease}
+.carousel-caption{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 34px;background:linear-gradient(transparent,rgba(10,8,5,.92));color:#faf6ec}
+.carousel-caption h3{margin:0 0 6px;font-size:24px}
+.carousel-caption p{margin:0 0 12px;color:#e8dfc8;font-size:15px;line-height:1.5}
+.carousel-btn{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;border:1px solid rgba(250,246,236,.4);background:rgba(10,8,5,.55);color:#faf6ec;font-size:26px;cursor:pointer;backdrop-filter:blur(6px)}
+.carousel-btn:hover{background:rgba(212,175,55,.85);color:#14110c}
+.carousel-btn.prev{left:12px}.carousel-btn.next{right:12px}
+.carousel-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(250,246,236,.4);cursor:pointer;padding:0}
+.dot.on{background:#d4af37;width:26px;border-radius:6px}

@@ -1,3 +1,4 @@
+import Showcase from "./showcase";
 export default function Home() {
   return (
     <main className="wrap">
@@ -33,6 +34,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Showcase />
       <div className="marquee"><div className="marquee-track"><span className="chip">Visual DNA</span><span className="chip">Camera Moves</span><span className="chip">Colour Palette</span><span className="chip">Character Rules</span><span className="chip">Subtitle Style</span><span className="chip">Editing Rhythm</span><span className="chip">Lighting Design</span><span className="chip">Story Beats</span><span className="chip">Visual DNA</span><span className="chip">Camera Moves</span><span className="chip">Colour Palette</span><span className="chip">Character Rules</span><span className="chip">Subtitle Style</span><span className="chip">Editing Rhythm</span><span className="chip">Lighting Design</span><span className="chip">Story Beats</span></div></div>
       <section className="stats">
         <div className="stat"><b>13</b><span className="muted">analysis engines</span></div>
