@@ -9,6 +9,7 @@ export default function Dashboard() {
   const [status, setStatus] = useState("");
   const [projects, setProjects] = useState<any[]>([]);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [lastSkill, setLastSkill] = useState<{ title: string; dna: any } | null>(null);
 
   async function loadProjects() {
     const supabase = supabaseBrowser();
@@ -55,16 +56,24 @@ export default function Dashboard() {
       sec("Skill Rules (must follow)", dna.skill_rules) + sec("Unknowns", dna.unknowns);
   }
 
-  async function downloadSkill(project: any) {
-    const supabase = supabaseBrowser();
-    const { data } = await supabase.from("dna_results").select("dna").eq("project_id", project.id).order("created_at", { ascending: false }).limit(1).single();
-    if (!data) { setStatus("DNA not ready yet for this project."); return; }
-    const blob = new Blob([skillMarkdown(project.title, data.dna)], { type: "text/markdown" });
+  function saveSkillFile(title: string, dna: any) {
+    const blob = new Blob([skillMarkdown(title, dna)], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = "SKILL.md";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  async function downloadSkill(project: any) {
+    if (lastSkill && lastSkill.title === project.title) { saveSkillFile(project.title, lastSkill.dna); return; }
+    const supabase = supabaseBrowser();
+    const { data, error } = await supabase.from("dna_results").select("dna").eq("project_id", project.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (error || !data) { setStatus(`Could not load DNA for this project${error ? `: ${error.message}` : ""}. Re-upload to retry.`); return; }
+    saveSkillFile(project.title, data.dna);
   }
 
   async function onFile(file: File | undefined) {
@@ -125,7 +134,8 @@ export default function Dashboard() {
       await supabase.from("dna_results").insert({ project_id: project.id, dna: out.dna });
       await supabase.from("projects").update({ status: "complete" }).eq("id", project.id);
       await supabase.from("jobs").update({ status: "complete" }).eq("project_id", project.id);
-      setStatus("Done. Your SKILL.md is ready — tap Get MD Skill on the project below.");
+      setLastSkill({ title: file.name, dna: out.dna });
+      setStatus("Done. Your SKILL.md is ready — tap the button below to download.");
     } catch (e: any) {
       await supabase.from("projects").update({ status: "failed" }).eq("id", project.id);
       setStatus(`Analysis failed: ${e.message}. Video is saved; try again.`);
@@ -149,6 +159,11 @@ export default function Dashboard() {
         <p className="muted">Upload a reference video up to 50 MB. MP4, MOV or WebM.</p>
         <input type="file" accept="video/*" onChange={(e) => onFile(e.target.files?.[0])} />
         <p className="status">{status}</p>
+        {lastSkill && (
+          <button className="btn" style={{ marginTop: 12 }} onClick={() => saveSkillFile(lastSkill.title, lastSkill.dna)}>
+            Download SKILL.md
+          </button>
+        )}
       </div>
       <h2 style={{ marginTop: 36 }}>My projects</h2>
       {projects.length === 0 ? (
