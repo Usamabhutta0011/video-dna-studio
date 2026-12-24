@@ -10,6 +10,8 @@ export default function Dashboard() {
   const [projects, setProjects] = useState<any[]>([]);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [lastSkill, setLastSkill] = useState<{ title: string; dna: any } | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [drag, setDrag] = useState(false);
 
   async function loadProjects() {
     const supabase = supabaseBrowser();
@@ -93,7 +95,7 @@ export default function Dashboard() {
     }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const key = `${user.id}/${crypto.randomUUID()}-${safeName}`;
-    setStatus(`Uploading ${file.name} (${mb} MB)…`);
+    setProgress(15); setStatus(`Uploading ${file.name} (${mb} MB)…`);
     const { error } = await supabase.storage
       .from("videos")
       .upload(key, file, { contentType: file.type || "video/mp4" });
@@ -120,7 +122,7 @@ export default function Dashboard() {
       .from("jobs")
       .insert({ project_id: project.id, kind: "extract", status: "running" });
     await supabase.from("projects").update({ status: "processing" }).eq("id", project.id);
-    setStatus("Uploaded. Extracting frames and analysing Visual DNA…");
+    setProgress(55); setStatus("Uploaded. Extracting frames and analysing Visual DNA…");
     loadProjects();
     try {
       const { frames, meta } = await extractFrames(file);
@@ -134,11 +136,11 @@ export default function Dashboard() {
       await supabase.from("dna_results").insert({ project_id: project.id, dna: out.dna });
       await supabase.from("projects").update({ status: "complete" }).eq("id", project.id);
       await supabase.from("jobs").update({ status: "complete" }).eq("project_id", project.id);
-      setLastSkill({ title: file.name, dna: out.dna });
+      setProgress(100); setLastSkill({ title: file.name, dna: out.dna });
       setStatus("Done. Your SKILL.md is ready — tap the button below to download.");
     } catch (e: any) {
       await supabase.from("projects").update({ status: "failed" }).eq("id", project.id);
-      setStatus(`Analysis failed: ${e.message}. Video is saved; try again.`);
+      setProgress(0); setStatus(`Analysis failed: ${e.message}. Video is saved; try again.`);
     }
     loadProjects();
   }
@@ -157,7 +159,16 @@ export default function Dashboard() {
       <div className="card" style={{ marginTop: 16 }}>
         <h3>New analysis</h3>
         <p className="muted">Upload a reference video up to 50 MB. MP4, MOV or WebM.</p>
-        <input type="file" accept="video/*" onChange={(e) => onFile(e.target.files?.[0])} />
+        <div className={drag ? "dropzone drag" : "dropzone"}
+          onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+          onDragLeave={() => setDrag(false)}
+          onDrop={(e) => { e.preventDefault(); setDrag(false); onFile(e.dataTransfer.files?.[0]); }}>
+          <p className="muted" style={{ marginTop: 0 }}>Drag &amp; drop your reference video here, or</p>
+          <input type="file" accept="video/*" aria-label="Choose reference video" onChange={(e) => onFile(e.target.files?.[0])} />
+        </div>
+        {progress > 0 && progress < 100 && (
+          <div className="progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${progress}%` }} /></div>
+        )}
         <p className="status">{status}</p>
         {lastSkill && (
           <button className="btn" style={{ marginTop: 12 }} onClick={() => saveSkillFile(lastSkill.title, lastSkill.dna)}>

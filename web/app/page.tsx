@@ -57,6 +57,15 @@ export default function Home() {
           <div className="card"><h3>Subtitles &amp; audio</h3><p className="muted">Caption style and position, loudness, music and voice notes.</p></div>
         </div>
       </section>
+            <section>
+        <h2>Frequently asked questions</h2>
+        <div className="grid">
+          <div className="card"><h3>What is Visual DNA?</h3><p className="muted">The measurable style of a video: character design, environments, camera moves, lighting, exact colours, motion, editing rhythm and subtitle style.</p></div>
+          <div className="card"><h3>What do I download?</h3><p className="muted">A standalone SKILL.md with concrete rules an AI agent follows to recreate the style with original scenes — for Claude Code, Antigravity or ChatGPT.</p></div>
+          <div className="card"><h3>Who is it for?</h3><p className="muted">Faceless YouTube creators who found a style that works and want to produce in it consistently, without copying anyone's video.</p></div>
+          <div className="card"><h3>How big can my video be?</h3><p className="muted">Up to 50 MB, MP4, MOV or WebM. Analysis takes seconds, not hours.</p></div>
+        </div>
+      </section>
       <section><h2>Beta access</h2><p className="muted">Unlimited testing access is enabled during beta — no packages, no limits.</p></section>
     </main>
   );

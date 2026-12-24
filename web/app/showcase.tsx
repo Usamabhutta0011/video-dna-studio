@@ -24,7 +24,7 @@ export default function Showcase() {
   }, []);
   const s = slides[i];
   return (
-    <section className="showcase">
+    <section className="showcase" id="showcase">
       <h2>Made with extracted Skills</h2>
       <p className="muted">Real output from Skills generated here. Give a reference video, get visuals like these.</p>
       <div className="carousel">

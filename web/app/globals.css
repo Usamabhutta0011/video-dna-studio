@@ -92,3 +92,10 @@ footer{border-top:1px solid rgba(255,255,255,.08);margin-top:80px;padding:30px 0
 .carousel-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:8px;justify-content:center}
 .dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(250,246,236,.4);cursor:pointer;padding:0}
 .dot.on{background:#d4af37;width:26px;border-radius:6px}
+
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:50;background:#d4af37;color:#14110c;padding:8px 14px;border-radius:8px}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.dropzone{border:1.5px dashed rgba(212,175,55,.5);border-radius:16px;padding:22px;text-align:center;transition:.2s}
+.dropzone.drag{background:rgba(212,175,55,.12);border-color:#d4af37}
+.progress{height:8px;border-radius:6px;background:rgba(250,246,236,.14);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ff7a45);transition:width .5s ease}
